@@ -91,12 +91,12 @@ const EXCLUDES_MAJOR_7 = '>=4.8.4 <6.1.0';
 // re-check is not redundant scaffolding - it is the only signal that does not
 // depend on somebody running `npm update typescript-eslint` first.
 //
-// Set three weeks past the 2026-11-10 target for TypeScript 7.1 stable
-// (microsoft/TypeScript#63703), which is the release that is supposed to ship
-// the stable API typescript-eslint#10940 is waiting on. Expect the first check
-// after this date to find 7.1 shipped but typescript-eslint still catching up;
-// that is a "move the date forward", not a failure.
-const REVISIT_AFTER = new Date('2026-12-01T00:00:00Z');
+// Checked on 2026-12-29 with typescript 7.1.2 and typescript-eslint 8.79.0:
+// `npm run lint` still exits 2, `npm run typecheck` exits 0. The latest and
+// canary typescript-eslint releases still declare `<6.1.0`. Upstream closed
+// typescript-eslint#10940 with experimental TypeScript 7 support and tracks
+// formal support in typescript-eslint#13457, so check that issue first.
+const REVISIT_AFTER = new Date('2027-03-01T00:00:00Z');
 
 interface LockPackageEntry {
   version?: string;
