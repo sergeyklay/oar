@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi, type Mock } from 'vitest';
 
 import {
   createBill,
@@ -745,6 +745,11 @@ describe('updateBill', () => {
   });
 
   it('derives status from due date for recurring bills even when fully paid', async () => {
+    vi.useFakeTimers({ now: new Date('2026-12-01'), toFake: ['Date'] });
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
+
     (db.select as Mock).mockReturnValue({
       from: vi.fn().mockReturnValue({
         where: vi.fn().mockReturnValue({
